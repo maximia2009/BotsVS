@@ -2,6 +2,7 @@
   "name": "ai-ufc-arena",
   "version": "0.3.0",
   "private": true,
+  "license": "AGPL-3.0-only",
   "type": "module",
   "scripts": {
     "dev": "bun --watch src/server.ts",
