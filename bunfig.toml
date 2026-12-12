@@ -1,0 +1,3 @@
+[test]
+# Only discover the project's own tests; ignore exported copies (output/) and local tooling (.dsa/).
+root = "./test"

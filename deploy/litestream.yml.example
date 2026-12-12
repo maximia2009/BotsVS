@@ -1,0 +1,10 @@
+# Optional offsite backup. Validate against your installed Litestream release.
+# Requires an S3-compatible bucket and separate least-privilege credentials.
+dbs:
+  - path: /var/lib/ai-ufc/arena.sqlite
+    replicas:
+      - type: s3
+        bucket: YOUR_BUCKET
+        path: ai-ufc
+        endpoint: https://YOUR_ACCOUNT.r2.cloudflarestorage.com
+        region: auto

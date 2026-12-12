@@ -1,0 +1,9 @@
+# Set DOMAIN to your actual DNS name before starting Caddy.
+# Merge this site into an existing Caddyfile; never replace unrelated sites.
+{$DOMAIN} {
+    encode zstd gzip
+    reverse_proxy 127.0.0.1:3100 {
+        flush_interval -1
+    }
+    # Access logging is intentionally disabled: /p/{secret} contains credentials.
+}

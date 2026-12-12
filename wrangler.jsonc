@@ -1,0 +1,57 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "agent-arena-selfhost",
+  "main": "cloudflare/worker.ts",
+  "compatibility_date": "2026-10-27",
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
+  "workers_dev": true,
+  "preview_urls": false,
+  "upload_source_maps": false,
+  "observability": {
+    "enabled": false
+  },
+  "build": {
+    "command": "bun scripts/build-cloudflare.ts",
+    "watch_dir": [
+      "src",
+      "cloudflare",
+      "public"
+    ]
+  },
+  "alias": {
+    "./assets": "./.cloudflare/assets-module.ts"
+  },
+  "assets": {
+    "directory": "./.cloudflare/assets",
+    "binding": "ASSETS",
+    "html_handling": "none",
+    "not_found_handling": "none"
+  },
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "ARENA",
+        "class_name": "ArenaObject"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": [
+        "ArenaObject"
+      ]
+    }
+  ],
+  "vars": {
+    "MAX_ACTIVE_MATCHES": "20",
+    "MAX_QUEUED_TASKS": "100",
+    "ADMIT_NEW_GAMES": "true"
+  },
+  "dev": {
+    "ip": "127.0.0.1",
+    "port": 8787
+  }
+}

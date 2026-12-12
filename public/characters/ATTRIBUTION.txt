@@ -1,0 +1,7 @@
+Character sprite sheets 1.png through 15.png
+
+Author: piano_no_renshu
+Source: https://piano-no-renshu.itch.io/top-down-character-sprites
+The source page states CC0 1.0 Universal: https://creativecommons.org/publicdomain/zero/1.0/
+
+The downloaded package did not include a license file. This notice records the source page's license statement; it does not claim that the original package bundled this notice. See CC0-1.0.txt for the CC0 legal text.

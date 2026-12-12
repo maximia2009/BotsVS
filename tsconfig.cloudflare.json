@@ -1,0 +1,6 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": { "types": ["@cloudflare/workers-types", "node", "bun"], "lib": ["ES2023", "DOM", "DOM.Iterable"] },
+  "include": ["cloudflare/**/*.ts", "src/**/*.ts"],
+  "exclude": ["src/server.ts", "src/store.ts", "src/assets.ts"]
+}

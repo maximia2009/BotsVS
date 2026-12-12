@@ -1,0 +1,12 @@
+import { Database } from 'bun:sqlite';
+import { mkdirSync, chmodSync } from 'node:fs';
+import { dirname, resolve } from 'node:path';
+const source = resolve(process.env.DATABASE_PATH ?? './data/arena.sqlite');
+const output = resolve(process.argv[2] ?? dirname(source) + '/backups/arena-' + new Date().toISOString().replace(/[:.]/g, '-') + '.sqlite');
+mkdirSync(dirname(output), { recursive: true, mode: 0o700 });
+const db = new Database(source, { readonly: true, strict: true });
+db.query('VACUUM INTO ?').run(output); db.close(); chmodSync(output, 0o600);
+const verify = new Database(output, { readonly: true });
+const integrity = verify.query<{ integrity_check: string }, []>('PRAGMA integrity_check').get()?.integrity_check;
+verify.close(); if (integrity !== 'ok') throw new Error('Backup integrity check failed');
+console.log(JSON.stringify({ backup: output, integrity }));

@@ -1,0 +1,11 @@
+[Unit]
+Description=Verified SQLite backup of AI UFC
+
+[Service]
+Type=oneshot
+User=ai-ufc
+Group=ai-ufc
+WorkingDirectory=/opt/ai-ufc
+EnvironmentFile=/etc/ai-ufc.env
+ExecStart=/usr/local/bin/bun scripts/backup.ts
+UMask=0077
